@@ -59,7 +59,7 @@ public sealed partial class HistoryPage : Page
     async void Undo(object sender, RoutedEventArgs e)
     {
         var id = (Guid)((Button)sender).Tag;
-        await Work(() => { App.Changes.Revert(id); return []; });
+        await Work(() => { App.Changes.Revert(id); return Array.Empty<string>(); });
     }
 
     async void UndoAll(object sender, RoutedEventArgs e)

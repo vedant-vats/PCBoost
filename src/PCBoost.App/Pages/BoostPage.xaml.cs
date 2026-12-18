@@ -80,7 +80,7 @@ public sealed partial class BoostPage : Page
 
     static IReadOnlyList<string> CloseListedApps()
     {
-        var closed = App.CloseRunningApps([.. App.Store.State.AppsToClose]);
+        var closed = App.CloseRunningApps(App.Store.State.AppsToClose.ToArray());
         if (closed.Count > 0) App.Changes.Record(ChangeKind.CloseApps, $"Closed {string.Join(", ", closed)}");
         return closed;
     }
