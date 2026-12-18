@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="PCBoost.App.Pages.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Loaded="OnLoaded"
+    Unloaded="OnUnloaded">
+    <Grid>
+        <StackPanel x:Name="LoadingPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+            <ProgressRing AutomationProperties.Name="Checking your PC" IsActive="True" />
+            <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="Checking your PC" />
+        </StackPanel>
+
+        <ScrollViewer x:Name="Body" Visibility="Collapsed">
+            <StackPanel MaxWidth="{StaticResource PageMaxWidth}" Padding="{StaticResource PagePadding}" Spacing="4">
+                <TextBlock x:Name="Status" AutomationProperties.LiveSetting="Polite" Style="{StaticResource PageTitle}" />
+                <TextBlock x:Name="StatusDetail" Style="{StaticResource PageIntro}" />
+
+                <InfoBar x:Name="ErrorBar" Title="Some details couldn't be read" IsClosable="False" Severity="Error" />
+                <InfoBar x:Name="RestartBar" Title="Restart to finish" IsClosable="False" Message="A setting you changed takes effect after Windows restarts." Severity="Informational" />
+                <InfoBar x:Name="BatteryBar" Title="Running on battery" IsClosable="False" Message="Games run slower on battery. Plug in for full speed." Severity="Warning" />
+                <InfoBar x:Name="UserBar" Title="PCBoost is running as another account" IsClosable="False" Message="Temporary files and Game Mode belong to that administrator account, not to the one signed in." Severity="Warning" />
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="This PC" />
+                <toolkit:SettingsCard x:Name="DiskCard" Header="Free space">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xEDA2;" /></toolkit:SettingsCard.HeaderIcon>
+                    <StackPanel Width="240" Spacing="8">
+                        <TextBlock x:Name="DiskText" Style="{StaticResource CardValue}" />
+                        <ProgressBar x:Name="DiskBar" AutomationProperties.Name="Disk space used" />
+                    </StackPanel>
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard x:Name="RamCard" Header="Memory">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xEEA0;" /></toolkit:SettingsCard.HeaderIcon>
+                    <StackPanel Width="240" Spacing="8">
+                        <TextBlock x:Name="RamText" Style="{StaticResource CardValue}" />
+                        <ProgressBar x:Name="RamBar" AutomationProperties.Name="Memory used" />
+                    </StackPanel>
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard x:Name="GpuCard" Header="Graphics">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7F4;" /></toolkit:SettingsCard.HeaderIcon>
+                    <TextBlock x:Name="GpuText" Style="{StaticResource CardValue}" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard x:Name="CpuCard" Header="Processor">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE950;" /></toolkit:SettingsCard.HeaderIcon>
+                </toolkit:SettingsCard>
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Settings that affect games" />
+                <toolkit:SettingsCard Click="OpenBoost" Header="Power plan" IsClickEnabled="True">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE945;" /></toolkit:SettingsCard.HeaderIcon>
+                    <TextBlock x:Name="PlanText" Style="{StaticResource CardValue}" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Click="OpenBoost" Header="Game Mode" IsClickEnabled="True">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7FC;" /></toolkit:SettingsCard.HeaderIcon>
+                    <TextBlock x:Name="GameModeText" Style="{StaticResource CardValue}" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Click="OpenBoost" Header="GPU scheduling" IsClickEnabled="True">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE9F5;" /></toolkit:SettingsCard.HeaderIcon>
+                    <TextBlock x:Name="SchedulingText" Style="{StaticResource CardValue}" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Click="OpenBoost" Header="Memory Integrity" IsClickEnabled="True">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xEA18;" /></toolkit:SettingsCard.HeaderIcon>
+                    <TextBlock x:Name="IntegrityText" Style="{StaticResource CardValue}" />
+                </toolkit:SettingsCard>
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="What's using your PC" />
+                <toolkit:SettingsExpander x:Name="AppsExpander" Description="The eight processes using the most memory right now." Header="Memory use by app">
+                    <toolkit:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE9D9;" /></toolkit:SettingsExpander.HeaderIcon>
+                </toolkit:SettingsExpander>
+                <toolkit:SettingsExpander x:Name="StartupExpander" Description="Turn off the ones you don't need in Windows Settings." Header="Apps that start with Windows">
+                    <toolkit:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE7E8;" /></toolkit:SettingsExpander.HeaderIcon>
+                    <Button Click="OpenStartupSettings" Content="Open Settings" />
+                </toolkit:SettingsExpander>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

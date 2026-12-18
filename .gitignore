@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+publish/
+Output/
+TestResults/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Logs, secrets, local config
+*.log
+.env
+*.pfx
+*.key
+appsettings.*.local.json
+
+# Private working files
+MASTER_PROMPT*.md
+PCBoost.ps1

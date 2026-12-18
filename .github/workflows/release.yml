@@ -1,0 +1,50 @@
+name: Release
+
+# Push a tag such as v1.0.0 to build the installer and publish it as a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: windows-2025
+    permissions:
+      contents: write # to create the release
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Read version from tag
+        run: |
+          if ($env:GITHUB_REF_NAME -notmatch '^v\d+\.\d+\.\d+$') { throw "Use a tag like v1.0.0" }
+          "VERSION=$($env:GITHUB_REF_NAME.Substring(1))" >> $env:GITHUB_ENV
+
+      - name: Test
+        run: dotnet test tests/PCBoost.Tests -c Release
+
+      - name: Build the app
+        run: dotnet publish src/PCBoost.App -c Release -o publish -p:Version=$env:VERSION
+
+      - name: Build the installer
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:VERSION" installer\PCBoost.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $hash = (Get-FileHash Output\PCBoost-Setup.exe -Algorithm SHA256).Hash
+          gh release create $env:GITHUB_REF_NAME Output\PCBoost-Setup.exe --repo $env:GITHUB_REPOSITORY --title "PCBoost $env:VERSION" --notes "SHA-256 of PCBoost-Setup.exe: $hash" --generate-notes
+          if ($LASTEXITCODE -ne 0) { throw "Creating the release failed" }

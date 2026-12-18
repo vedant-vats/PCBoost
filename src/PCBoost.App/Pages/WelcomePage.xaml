@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="PCBoost.App.Pages.WelcomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
+    <ScrollViewer>
+        <StackPanel MaxWidth="640" Padding="{StaticResource PagePadding}" VerticalAlignment="Center" Spacing="4">
+            <TextBlock Style="{StaticResource PageTitle}" Text="Welcome to PCBoost" />
+            <TextBlock Style="{StaticResource PageIntro}" Text="Frees disk space and sets Windows up for games. It works offline and sends nothing." />
+
+            <TextBlock Style="{StaticResource SectionTitle}" Text="What it does" />
+            <toolkit:SettingsCard Description="You see the size of each item and choose what goes. Deleted files can't be restored." Header="Removes files you pick">
+                <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xEA99;" /></toolkit:SettingsCard.HeaderIcon>
+            </toolkit:SettingsCard>
+            <toolkit:SettingsCard Description="Power plan, Game Mode, GPU scheduling and Memory Integrity. All can be undone." Header="Changes four Windows settings">
+                <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE713;" /></toolkit:SettingsCard.HeaderIcon>
+            </toolkit:SettingsCard>
+
+            <TextBlock Style="{StaticResource SectionTitle}" Text="What it leaves alone" />
+            <toolkit:SettingsCard Description="Windows uses it to open apps faster." Header="The Prefetch folder">
+                <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE8B7;" /></toolkit:SettingsCard.HeaderIcon>
+            </toolkit:SettingsCard>
+            <toolkit:SettingsCard Description="Deleting it means hours of recompiling." Header="Unreal Engine's DerivedDataCache">
+                <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE8B7;" /></toolkit:SettingsCard.HeaderIcon>
+            </toolkit:SettingsCard>
+            <toolkit:SettingsCard Description="WSL 2 and Docker need it." Header="Virtual Machine Platform">
+                <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE977;" /></toolkit:SettingsCard.HeaderIcon>
+            </toolkit:SettingsCard>
+
+            <Button Margin="0,20,0,0" Click="Start" Content="Get started" Style="{StaticResource AccentButtonStyle}" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

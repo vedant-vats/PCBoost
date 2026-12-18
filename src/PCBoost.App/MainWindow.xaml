@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="PCBoost.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="PCBoost">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TitleBar x:Name="AppTitleBar" Title="PCBoost" PaneToggleRequested="TogglePane">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="ms-appx:///Assets/PCBoost.png" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+        <NavigationView
+            x:Name="Nav"
+            Grid.Row="1"
+            IsBackButtonVisible="Collapsed"
+            IsPaneToggleButtonVisible="False"
+            IsSettingsVisible="False"
+            IsTabStop="False"
+            OpenPaneLength="240"
+            SelectionChanged="Navigate"
+            Visibility="Collapsed">
+            <NavigationView.MenuItems>
+                <NavigationViewItem x:Name="DashboardItem" Content="Dashboard" Tag="Dashboard">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE80F;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Name="CleanItem" Content="Clean" Tag="Clean">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xEA99;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Name="BoostItem" Content="Boost" Tag="Boost">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xEC4A;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Name="HistoryItem" Content="History" Tag="History">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE81C;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+            <Frame x:Name="PageFrame" />
+        </NavigationView>
+
+        <Frame x:Name="WelcomeFrame" Grid.Row="1" Visibility="Collapsed" />
+
+        <TeachingTip
+            x:Name="FirstTip"
+            Title="Start with a scan"
+            CloseButtonContent="Got it"
+            PreferredPlacement="Right"
+            Subtitle="Clean only lists what it finds. Nothing is removed until you choose it."
+            Target="{x:Bind CleanItem}" />
+
+        <StackPanel x:Name="FatalPanel" Grid.Row="1" MaxWidth="480" VerticalAlignment="Center" Spacing="8" Visibility="Collapsed">
+            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="PCBoost couldn't start" />
+            <TextBlock x:Name="FatalText" IsTextSelectionEnabled="True" Style="{StaticResource BodyTextBlockStyle}" />
+            <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource BodyTextBlockStyle}"
+                Text="Nothing on your PC was changed." />
+        </StackPanel>
+    </Grid>
+</Window>

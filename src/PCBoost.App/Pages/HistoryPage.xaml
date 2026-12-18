@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="PCBoost.App.Pages.HistoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PCBoost.App.Pages"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Loaded="OnLoaded">
+    <ScrollViewer>
+        <StackPanel MaxWidth="{StaticResource PageMaxWidth}" Padding="{StaticResource PagePadding}" Spacing="4">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource PageTitle}" Text="History" />
+                <Button x:Name="UndoAllButton" Grid.Column="1" Click="UndoAll" Content="Undo all settings" Visibility="Collapsed" />
+            </Grid>
+            <TextBlock Style="{StaticResource PageIntro}" Text="Everything PCBoost has done. Undoing a change also undoes later changes to the same setting." />
+
+            <InfoBar x:Name="MessageBar" AutomationProperties.LiveSetting="Polite" />
+            <InfoBar x:Name="RestartBar" Title="Restart to finish" IsClosable="False" Message="A setting you changed takes effect after Windows restarts." Severity="Informational" />
+            <InfoBar x:Name="LoadBar" Title="Earlier history isn't shown" IsClosable="False" Severity="Warning" />
+
+            <StackPanel x:Name="EmptyPanel" Margin="0,96,0,0" HorizontalAlignment="Center" Spacing="12" Visibility="Collapsed">
+                <FontIcon FontSize="40" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xE81C;" />
+                <TextBlock HorizontalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" Text="No changes yet" />
+                <TextBlock HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource BodyTextBlockStyle}" Text="Settings you change and files you clean will be listed here." />
+            </StackPanel>
+
+            <ItemsRepeater x:Name="List">
+                <ItemsRepeater.Layout><StackLayout Spacing="4" /></ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="local:HistoryRow">
+                        <toolkit:SettingsCard Description="{x:Bind Detail}" Header="{x:Bind Title}">
+                            <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="{x:Bind Glyph}" /></toolkit:SettingsCard.HeaderIcon>
+                            <Button
+                                AutomationProperties.Name="{x:Bind UndoName}"
+                                Click="Undo"
+                                Content="Undo"
+                                Tag="{x:Bind Id}"
+                                Visibility="{x:Bind UndoVisibility}" />
+                        </toolkit:SettingsCard>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

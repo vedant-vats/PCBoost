@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="PCBoost.App.Pages.CleanPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PCBoost.App.Pages"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    NavigationCacheMode="Required">
+    <Page.Resources>
+        <DataTemplate x:Key="RowTemplate" x:DataType="local:CleanRow">
+            <toolkit:SettingsCard Description="{x:Bind Item.Description}" Header="{x:Bind Item.Title}">
+                <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="{x:Bind Glyph}" /></toolkit:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock Style="{StaticResource CardValue}" Text="{x:Bind Detail, Mode=OneWay}" />
+                    <CheckBox
+                        MinWidth="0"
+                        AutomationProperties.Name="{x:Bind Item.Title}"
+                        IsChecked="{x:Bind Selected, Mode=TwoWay}"
+                        IsEnabled="{x:Bind Enabled, Mode=OneWay}" />
+                </StackPanel>
+            </toolkit:SettingsCard>
+        </DataTemplate>
+        <StackLayout x:Key="RowLayout" Spacing="4" />
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer>
+            <StackPanel MaxWidth="{StaticResource PageMaxWidth}" Padding="{StaticResource PagePadding}" Spacing="4">
+                <TextBlock Style="{StaticResource PageTitle}" Text="Clean" />
+                <TextBlock Style="{StaticResource PageIntro}" Text="Scan to see what can go, then choose. Close games and editors first, because files in use are skipped." />
+
+                <InfoBar x:Name="ResultBar" AutomationProperties.LiveSetting="Polite" IsClosable="False" />
+
+                <StackPanel x:Name="StartPanel" Margin="0,96,0,0" HorizontalAlignment="Center" Spacing="12">
+                    <FontIcon FontSize="40" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Glyph="&#xEA99;" />
+                    <TextBlock HorizontalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" Text="Nothing scanned yet" />
+                    <TextBlock HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource BodyTextBlockStyle}" Text="Scanning only reads file sizes. It doesn't delete anything." />
+                    <Button HorizontalAlignment="Center" Click="Scan" Content="Scan" Style="{StaticResource AccentButtonStyle}" />
+                </StackPanel>
+
+                <StackPanel x:Name="ScanningPanel" Margin="0,96,0,0" HorizontalAlignment="Center" Spacing="12" Visibility="Collapsed">
+                    <ProgressRing AutomationProperties.Name="Scanning" IsActive="True" />
+                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="Scanning" />
+                </StackPanel>
+
+                <StackPanel x:Name="ListPanel" Spacing="4" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="Safe to remove" />
+                    <ItemsRepeater x:Name="SafeList" ItemTemplate="{StaticResource RowTemplate}" Layout="{StaticResource RowLayout}" />
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="Asks first" />
+                    <ItemsRepeater x:Name="AskList" ItemTemplate="{StaticResource RowTemplate}" Layout="{StaticResource RowLayout}" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border
+            x:Name="Footer"
+            Grid.Row="1"
+            Padding="36,16"
+            Background="{ThemeResource LayerFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="0,1,0,0"
+            Visibility="Collapsed">
+            <Grid MaxWidth="928" ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="12">
+                    <ProgressRing x:Name="CleanRing" Width="20" Height="20" AutomationProperties.Name="Cleaning" IsActive="False" Visibility="Collapsed" />
+                    <TextBlock x:Name="Total" AutomationProperties.LiveSetting="Polite" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                </StackPanel>
+                <Button x:Name="RescanButton" Grid.Column="1" Click="Scan" Content="Scan again" />
+                <Button x:Name="CleanButton" Grid.Column="2" Click="Clean" Content="Clean selected" Style="{StaticResource AccentButtonStyle}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

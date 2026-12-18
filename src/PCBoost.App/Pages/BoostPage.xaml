@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="PCBoost.App.Pages.BoostPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Loaded="OnLoaded">
+    <Grid>
+        <ProgressRing x:Name="LoadingPanel" AutomationProperties.Name="Reading your settings" IsActive="True" />
+
+        <ScrollViewer x:Name="Body" Visibility="Collapsed">
+            <StackPanel MaxWidth="{StaticResource PageMaxWidth}" Padding="{StaticResource PagePadding}" Spacing="4">
+                <TextBlock Style="{StaticResource PageTitle}" Text="Boost" />
+                <TextBlock Style="{StaticResource PageIntro}" Text="Windows settings that can help games run better. Your original values are saved, so you can undo any of them." />
+
+                <InfoBar x:Name="MessageBar" AutomationProperties.LiveSetting="Polite" />
+                <InfoBar x:Name="RestartBar" Title="Restart to finish" IsClosable="False" Message="GPU scheduling and Memory Integrity take effect after Windows restarts." Severity="Informational" />
+                <InfoBar x:Name="BatteryBar" Title="Running on battery" IsClosable="False" Message="Laptops limit the GPU on battery. Plug in, and pick the performance mode in your laptop's own app if it has one." Severity="Warning" />
+
+                <toolkit:SettingsCard Description="Turns on the three settings below and closes the background apps on your list. Save your work first." Header="Set everything up for games">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xEC4A;" /></toolkit:SettingsCard.HeaderIcon>
+                    <Button x:Name="ApplyButton" Click="ApplyAll" Content="Apply all" Style="{StaticResource AccentButtonStyle}" />
+                </toolkit:SettingsCard>
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Performance" />
+                <toolkit:SettingsCard Description="Keeps the processor at high speed. Uses more power and runs warmer." Header="Maximum performance power plan">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE945;" /></toolkit:SettingsCard.HeaderIcon>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button x:Name="PowerPlanUndo" AutomationProperties.Name="Undo power plan" Click="Undo" Content="Undo" Tag="PowerPlan" />
+                        <ToggleSwitch x:Name="PowerPlanSwitch" AutomationProperties.Name="Maximum performance power plan" Tag="PowerPlan" Toggled="Toggled" />
+                    </StackPanel>
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Description="Windows gives the game you're playing priority over background work." Header="Game Mode">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7FC;" /></toolkit:SettingsCard.HeaderIcon>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button x:Name="GameModeUndo" AutomationProperties.Name="Undo Game Mode" Click="Undo" Content="Undo" Tag="GameMode" />
+                        <ToggleSwitch x:Name="GameModeSwitch" AutomationProperties.Name="Game Mode" Tag="GameMode" Toggled="Toggled" />
+                    </StackPanel>
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Description="Lets the graphics card manage its own memory, which can lower latency. Needs a restart." Header="Hardware-accelerated GPU scheduling">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE9F5;" /></toolkit:SettingsCard.HeaderIcon>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button x:Name="GpuSchedulingUndo" AutomationProperties.Name="Undo GPU scheduling" Click="Undo" Content="Undo" Tag="GpuScheduling" />
+                        <ToggleSwitch x:Name="GpuSchedulingSwitch" AutomationProperties.Name="Hardware-accelerated GPU scheduling" Tag="GpuScheduling" Toggled="Toggled" />
+                    </StackPanel>
+                </toolkit:SettingsCard>
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Speed or security" />
+                <InfoBar Title="Turning this off makes your PC less secure" IsClosable="False" IsOpen="True" Message="Memory Integrity helps block bad drivers and malware that attacks Windows itself. Some games run faster without it, and some anti-cheat systems need it on." Severity="Warning" />
+                <toolkit:SettingsCard Description="Leave this on unless you want the extra speed. Needs a restart." Header="Memory Integrity">
+                    <toolkit:SettingsCard.HeaderIcon><FontIcon Glyph="&#xEA18;" /></toolkit:SettingsCard.HeaderIcon>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button x:Name="MemoryIntegrityUndo" AutomationProperties.Name="Undo Memory Integrity" Click="Undo" Content="Undo" Tag="MemoryIntegrity" />
+                        <ToggleSwitch x:Name="MemoryIntegritySwitch" AutomationProperties.Name="Memory Integrity" Tag="MemoryIntegrity" Toggled="Toggled" />
+                    </StackPanel>
+                </toolkit:SettingsCard>
+
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Background apps" />
+                <toolkit:SettingsExpander x:Name="AppsExpander" Description="Frees memory until the apps start again. Unsaved work in them is lost." Header="Close background apps">
+                    <toolkit:SettingsExpander.HeaderIcon><FontIcon Glyph="&#xE8BB;" /></toolkit:SettingsExpander.HeaderIcon>
+                    <Button x:Name="CloseAppsButton" Click="CloseAppsNow" Content="Close now" />
+                </toolkit:SettingsExpander>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
